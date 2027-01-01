@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sổ lịch nail Tết Đinh Mùi</title>
+    <meta
+      name="claude:search"
+      content="Sổ ghi lịch hẹn làm nail dịp Tết Đinh Mùi 2027. Ghi tên khách, ngày âm và dương, giờ, dịch vụ, tiền cọc và được cảnh báo khi trùng giờ."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+        --bg: #fff6f3;
+        --card: #fff;
+        --ink: #3a0d17;
+        --mute: #80505a;
+        --red: #b3122e;
+        --gold: #f6c445;
+        --line: #efd3d3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #22090e;
+          --card: #331118;
+          --ink: #ffeceb;
+          --mute: #d3a5ab;
+          --red: #e8455e;
+          --line: #57252e;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #22090e;
+        --card: #331118;
+        --ink: #ffeceb;
+        --mute: #d3a5ab;
+        --red: #e8455e;
+        --line: #57252e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 "Be Vietnam Pro",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 620px;
+        margin: auto;
+        padding: 16px;
+      }
+      header {
+        background: #a50f28;
+        color: #fff;
+        border-radius: 40px 40px 8px 8px;
+        padding: 22px;
+        text-align: center;
+        border-bottom: 6px solid var(--gold);
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 800;
+      }
+      header p {
+        margin: 4px 0 0;
+        color: #ffe29a;
+      }
+      form,
+      .item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        margin-top: 14px;
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      label {
+        font-size: 0.85rem;
+        color: var(--mute);
+        min-width: 0;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      input,
+      select {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid var(--red);
+        background: none;
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .main {
+        background: #b3122e;
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 22px 0 0;
+        border-bottom: 2px solid var(--gold);
+      }
+      .item {
+        display: flex;
+        gap: 12px;
+      }
+      .time {
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: var(--red);
+      }
+      .info {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .info small {
+        display: block;
+        color: var(--mute);
+      }
+      .acts {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .done .info {
+        opacity: 0.55;
+        text-decoration: line-through;
+      }
+      #msg {
+        color: var(--red);
+        font-weight: 600;
+      }
+      #cal {
+        max-width: 1100px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .bar h2 {
+        flex: 1;
+        margin: 0;
+        border: 0;
+        text-align: center;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin-top: 10px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(94px, 1fr));
+        min-width: 660px;
+        background: var(--card);
+        border-left: 1px solid var(--line);
+        border-top: 1px solid var(--line);
+      }
+      .grid > div {
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 4px;
+        min-width: 0;
+      }
+      .grid .wd {
+        text-align: center;
+        font-weight: 600;
+      }
+      .cell {
+        min-height: 92px;
+      }
+      .out {
+        opacity: 0.4;
+      }
+      .num {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        border: 0;
+        padding: 2px;
+        font-weight: 400;
+      }
+      .num span {
+        color: var(--mute);
+        font-size: 0.75rem;
+      }
+      .num:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      .chip {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font-size: 0.78rem;
+        font-weight: 400;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        margin-top: 3px;
+        padding: 4px 5px;
+        border: 0;
+        border-left: 3px solid #26a08c;
+        border-radius: 4px;
+        background: #cdf4ef;
+        color: #10695b;
+      }
+      .chip.off {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Sổ lịch nail Tết</h1>
+        <p>Đinh Mùi 2027, mùng 1 nhằm ngày 6/2</p>
+      </header>
+      <p id="status">Đang mở sổ…</p>
+      <form id="f">
+        <label class="full">Tên khách<input id="name" required /></label>
+        <label>Số điện thoại<input id="phone" type="tel" /></label>
+        <label
+          >Thợ làm<input id="staff" placeholder="Bỏ trống nếu 1 thợ"
+        /></label>
+        <label class="full"
+          >Ngày hẹn (âm lịch, dương lịch)<select id="day"></select
+        ></label>
+        <label>Giờ hẹn<select id="time" required></select></label>
+        <label
+          >Làm trong (phút)<input
+            id="mins"
+            type="number"
+            min="15"
+            step="15"
+            value="60"
+            required
+        /></label>
+        <label
+          >Dịch vụ, mẫu<input id="service" placeholder="Sơn gel, đính đá"
+        /></label>
+        <label>Tiền cọc<input id="deposit" placeholder="50k" /></label>
+        <div id="msg" class="full" role="alert"></div>
+        <button class="main full" id="save" disabled>Lưu lịch hẹn</button>
+        <button type="button" class="full" id="cancel" hidden>Bỏ sửa</button>
+      </form>
+      <p>
+        <label
+          >Tìm khách theo tên hoặc số điện thoại<input id="q" type="search"
+        /></label>
+      </p>
+      <div id="list"></div>
+    </main>
+    <section id="cal">
+      <div class="bar">
+        <button type="button" id="prev" aria-label="Tháng trước">‹</button
+        ><button type="button" id="now">Hôm nay</button
+        ><button type="button" id="next" aria-label="Tháng sau">›</button>
+        <h2 id="month"></h2>
+      </div>
+      <div class="scroll"><div class="grid" id="grid"></div></div>
+    </section>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const days = {};
+      for (let i = 1; i <= 39; i++) {
+        const d = new Date(2027, 0, 7 + i);
+        const am = i <= 29 ? i + " tháng Chạp" : "Mùng " + (i - 29) + " Tết";
+        const key =
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0");
+        days[key] =
+          am +
+          " (" +
+          ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][d.getDay()] +
+          " " +
+          d.getDate() +
+          "/" +
+          (d.getMonth() + 1) +
+          ")";
+        $("day").add(new Option(days[key], key));
+      }
+      $("day").value = "2027-01-30";
+      for (let m = 0; m < 1440; m += 15) {
+        const t =
+          String(Math.floor(m / 60)).padStart(2, "0") +
+          ":" +
+          String(m % 60).padStart(2, "0");
+        $("time").add(new Option(t, t, t === "09:00", t === "09:00"));
+      }
+      const F = [
+        "name",
+        "phone",
+        "staff",
+        "day",
+        "time",
+        "mins",
+        "service",
+        "deposit",
+      ];
+      let items = {},
+        col = null,
+        editing = null,
+        warned = "";
+      const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+      function el(tag, text, cls) {
+        const e = document.createElement(tag);
+        e.textContent = text || "";
+        if (cls) e.className = cls;
+        return e;
+      }
+      function btn(text, fn) {
+        const b = el("button", text);
+        b.type = "button";
+        b.onclick = fn;
+        return b;
+      }
+      function local() {
+        try {
+          localStorage.setItem("nail", JSON.stringify(items));
+        } catch (e) {
+          throw e;
+        }
+      }
+      async function put(id, v) {
+        if (col) await col.doc(id).set(v);
+        else {
+          items[id] = v;
+          local();
+          render();
+        }
+      }
+      async function del(id) {
+        if (col) await col.doc(id).delete();
+        else {
+          delete items[id];
+          local();
+          render();
+        }
+      }
+      function fail() {
+        $("msg").textContent = "Chưa lưu được. Kiểm tra mạng rồi thử lại.";
+      }
+      function reset() {
+        editing = null;
+        warned = "";
+        $("f").reset();
+        $("cancel").hidden = true;
+        $("msg").textContent = "";
+        $("save").textContent = "Lưu lịch hẹn";
+      }
+      $("cancel").onclick = () => {
+        reset();
+        $("day").value = "2027-01-30";
+      };
+      $("f").onsubmit = async (e) => {
+        e.preventDefault();
+        const v = {};
+        F.forEach((k) => (v[k] = $(k).value.trim()));
+        const s = mins(v.time),
+          end = s + +v.mins;
+        const hit = Object.entries(items).find(
+          ([id, o]) =>
+            id !== editing &&
+            o.day === v.day &&
+            (!v.staff ||
+              !o.staff ||
+              o.staff.toLowerCase() === v.staff.toLowerCase()) &&
+            s < mins(o.time) + +o.mins &&
+            mins(o.time) < end,
+        );
+        const sig = JSON.stringify(v);
+        if (hit && warned !== sig) {
+          warned = sig;
+          $("msg").textContent =
+            "Trùng giờ với " +
+            hit[1].name +
+            " lúc " +
+            hit[1].time +
+            " (" +
+            hit[1].mins +
+            " phút). Đổi giờ, hoặc bấm lưu lần nữa nếu vẫn muốn nhận.";
+          $("save").textContent = "Vẫn lưu";
+          return;
+        }
+        v.done = editing && items[editing] ? !!items[editing].done : false;
+        $("save").disabled = true;
+        try {
+          await put(
+            editing ||
+              "b" + Date.now() + Math.random().toString(36).slice(2, 6),
+            v,
+          );
+          const day = v.day;
+          reset();
+          $("day").value = day;
+          $("msg").textContent = "Đã lưu lịch của " + v.name + ".";
+        } catch (x) {
+          fail();
+        }
+        $("save").disabled = false;
+      };
+      function edit(id) {
+        const o = items[id];
+        reset();
+        editing = id;
+        if (![...$("time").options].some((x) => x.value === o.time))
+          $("time").add(new Option(o.time, o.time));
+        F.forEach((k) => ($(k).value = o[k]));
+        $("cancel").hidden = false;
+        $("save").textContent = "Lưu thay đổi";
+        $("f").scrollIntoView();
+      }
+      const starts = [
+        [2026, 10, 9, 10],
+        [2026, 11, 9, 11],
+        [2027, 0, 8, 12],
+        [2027, 1, 6, 1],
+        [2027, 2, 8, 2],
+        [2027, 3, 7, 3],
+      ].map((a) => [Date.UTC(a[0], a[1], a[2]), a[3]]);
+      function lunar(t) {
+        const s = starts.filter((x) => x[0] <= t).pop();
+        return s && t < Date.UTC(2027, 4, 6)
+          ? (t - s[0]) / 864e5 + 1 + "/" + s[1]
+          : "";
+      }
+      let view = 1;
+      function cal() {
+        const g = $("grid"),
+          first = new Date(Date.UTC(2026, 11 + view, 1)),
+          y = first.getUTCFullYear(),
+          m = first.getUTCMonth(),
+          lead = (first.getUTCDay() + 6) % 7,
+          total =
+            Math.ceil(
+              (lead + new Date(Date.UTC(y, m + 1, 0)).getUTCDate()) / 7,
+            ) * 7;
+        $("month").textContent = "Tháng " + (m + 1) + " năm " + y;
+        $("prev").disabled = view <= 0;
+        $("next").disabled = view >= 4;
+        g.textContent = "";
+        ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "CN"].forEach(
+          (x) => g.append(el("div", x, "wd")),
+        );
+        for (let i = 0; i < total; i++) {
+          const t = Date.UTC(y, m, 1 - lead + i),
+            d = new Date(t),
+            key = d.toISOString().slice(0, 10),
+            c = el("div", "", "cell" + (d.getUTCMonth() === m ? "" : " out"));
+          const n = btn("", () => {
+            $("day").value = key;
+            $("f").scrollIntoView();
+          });
+          n.className = "num";
+          n.disabled = !days[key];
+          n.append(
+            el("b", d.getUTCDate()),
+            el("span", lunar(t) && lunar(t) + " ÂL"),
+          );
+          c.append(n);
+          Object.entries(items)
+            .filter(([, o]) => o.day === key)
+            .sort((a, b) => a[1].time.localeCompare(b[1].time))
+            .forEach(([id, o]) => {
+              const b = btn(o.time + " " + o.name, () => edit(id));
+              b.className = "chip" + (o.done ? " off" : "");
+              b.title = [o.time, o.name, o.service].filter(Boolean).join(", ");
+              c.append(b);
+            });
+          g.append(c);
+        }
+      }
+      $("prev").onclick = () => {
+        view--;
+        cal();
+      };
+      $("next").onclick = () => {
+        view++;
+        cal();
+      };
+      $("now").onclick = () => {
+        const d = new Date();
+        view = Math.min(
+          4,
+          Math.max(0, (d.getFullYear() - 2026) * 12 + d.getMonth() - 11),
+        );
+        cal();
+      };
+      function render() {
+        cal();
+        const q = $("q").value.toLowerCase(),
+          box = $("list");
+        box.textContent = "";
+        const rows = Object.entries(items)
+          .filter(([, o]) => (o.name + " " + o.phone).toLowerCase().includes(q))
+          .sort((a, b) =>
+            (a[1].day + a[1].time).localeCompare(b[1].day + b[1].time),
+          );
+        if (!rows.length)
+          box.append(
+            el(
+              "p",
+              q
+                ? "Không tìm thấy khách này."
+                : "Chưa có lịch nào. Nhập khách đầu tiên ở trên.",
+            ),
+          );
+        let last = "";
+        for (const [id, o] of rows) {
+          if (o.day !== last) {
+            last = o.day;
+            box.append(
+              el(
+                "h2",
+                (days[o.day] || o.day) +
+                  ": " +
+                  rows.filter((r) => r[1].day === last).length +
+                  " khách",
+              ),
+            );
+          }
+          const item = el("div", "", "item" + (o.done ? " done" : "")),
+            right = el("div", "", "info"),
+            info = el("div"),
+            acts = el("div", "", "acts");
+          info.append(
+            el("strong", o.name),
+            el(
+              "small",
+              [
+                o.service,
+                o.mins + " phút",
+                o.staff && "Thợ: " + o.staff,
+                o.deposit && "Cọc: " + o.deposit,
+              ]
+                .filter(Boolean)
+                .join(", "),
+            ),
+          );
+          if (o.phone) {
+            const a = el("a", o.phone);
+            a.href = "tel:" + o.phone.replace(/[^\d+]/g, "");
+            info.append(a);
+          }
+          const rm = btn("Xóa", () => {
+            if (rm.textContent === "Xóa") rm.textContent = "Bấm lần nữa để xóa";
+            else del(id).catch(fail);
+          });
+          acts.append(
+            btn(o.done ? "Chưa làm" : "Đã làm xong", () =>
+              put(id, { ...o, done: !o.done }).catch(fail),
+            ),
+            btn("Sửa", () => edit(id)),
+            rm,
+          );
+          right.append(info, acts);
+          item.append(el("div", o.time, "time"), right);
+          box.append(item);
+        }
+      }
+      $("q").oninput = render;
+      cal();
+      (async () => {
+        try {
+          const db = window.claude && (await window.claude.use("db")),
+            user = db && (await window.claude.use("user"));
+          if (db && user) {
+            col = db.collection("data/users/" + (await user.id()));
+            col.onSnapshot(
+              (s) => {
+                items = {};
+                s.docs.forEach((d) => (items[d.id] = d.data()));
+                $("status").textContent =
+                  "Lịch được lưu theo tài khoản của bạn.";
+                $("save").disabled = false;
+                render();
+              },
+              () => {
+                $("status").textContent =
+                  "Không tải được lịch. Hãy mở lại trang.";
+              },
+            );
+            return;
+          }
+        } catch (e) {}
+        col = null;
+        try {
+          items = JSON.parse(localStorage.getItem("nail")) || {};
+        } catch (e) {}
+        $("status").textContent = "Lịch chỉ lưu trên trình duyệt của máy này.";
+        $("save").disabled = false;
+        render();
+      })();
+    </script>
+  </body>
+</html>
